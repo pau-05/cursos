@@ -1,0 +1,74 @@
+[
+    {
+        "id": 1,
+        "titulo": "Angular desde cero",
+        "descripcion": "Componentes, plantillas, directivas y enrutado para crear tu primera aplicación.",
+        "categoria": "Frontend"
+    },
+    {
+        "id": 2,
+        "titulo": "TypeScript esencial",
+        "descripcion": "Tipos, interfaces, genéricos y buenas prácticas para código más seguro.",
+        "categoria": "Frontend"
+    },
+    {
+        "id": 3,
+        "titulo": "RxJS y programación reactiva",
+        "descripcion": "Observables, operadores y gestión de estado con BehaviorSubject.",
+        "categoria": "Frontend"
+    },
+    {
+        "id": 4,
+        "titulo": "HTML5 y CSS3 modernos",
+        "descripcion": "Maquetación semántica, flexbox, grid y diseño responsive.",
+        "categoria": "Frontend"
+    },
+    {
+        "id": 5,
+        "titulo": "Node.js y Express",
+        "descripcion": "Crea una API REST con rutas, middlewares y gestión de errores.",
+        "categoria": "Backend"
+    },
+    {
+        "id": 6,
+        "titulo": "MongoDB para desarrolladores",
+        "descripcion": "Modelado de documentos, consultas y agregaciones con Mongoose.",
+        "categoria": "Bases de datos"
+    },
+    {
+        "id": 7,
+        "titulo": "SQL y diseño relacional",
+        "descripcion": "Consultas, joins, normalización y diseño de esquemas.",
+        "categoria": "Bases de datos"
+    },
+    {
+        "id": 8,
+        "titulo": "Autenticación con JWT",
+        "descripcion": "Login, registro, roles y protección de rutas en el cliente y el servidor.",
+        "categoria": "Backend"
+    },
+    {
+        "id": 9,
+        "titulo": "Git y GitHub en equipo",
+        "descripcion": "Ramas, pull requests, Git Flow y resolución de conflictos.",
+        "categoria": "Herramientas"
+    },
+    {
+        "id": 10,
+        "titulo": "Linux para desarrolladores",
+        "descripcion": "Terminal, permisos, procesos y administración básica de un servidor.",
+        "categoria": "Herramientas"
+    },
+    {
+        "id": 11,
+        "titulo": "Bootstrap 5 en la práctica",
+        "descripcion": "Grid, componentes, utilidades y personalización de temas.",
+        "categoria": "Frontend"
+    },
+    {
+        "id": 12,
+        "titulo": "Docker para principiantes",
+        "descripcion": "Imágenes, contenedores y docker compose para tus proyectos.",
+        "categoria": "Herramientas"
+    }
+]

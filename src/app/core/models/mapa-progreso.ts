@@ -1,0 +1,1 @@
+export type MapaProgreso = Record<number, number>;   // { 1: 40, 3: 100 } → curso 1 al 40 %, curso 3 al 100 %
