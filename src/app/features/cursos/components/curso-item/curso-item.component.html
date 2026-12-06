@@ -1,1 +1,16 @@
-<p>curso-item works!</p>
+<div class="card h-100 shadow-sm">
+    <div class="card-body">
+        <h5 class="card-title">{{ curso.titulo }}</h5>
+        <h6 class="card-subtitle mb-2 text-muted">{{ curso.categoria}}</h6>
+        <button class=" btn btn-warning text-white" (click)="alPulsarFavorito()">Favorito</button>
+        <input #slider type="range" min="0" max="100" [value]="progresoActual"
+            (change)="alPulsarCambiarProgreso(slider.valueAsNumber)">
+        <span>{{ progresoActual }} %</span>
+
+        @if (mensaje) {
+        <div class="alert alert-primary py-1 mt-2 mb-0">
+            No se pudo guardar el progreso. Se ha restaurado el valor anterior.
+        </div>
+        }
+    </div>
+</div>

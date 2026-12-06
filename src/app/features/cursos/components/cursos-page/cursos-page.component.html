@@ -1,1 +1,14 @@
-<p>cursos-page works!</p>
+<div class="container">
+    <app-filtro-cursos></app-filtro-cursos>
+    @if (vista$ | async; as vista) {
+        <!--<pre>total: {{ vista.total }} | items: {{ vista.items.length }}</pre>-->
+    @for (curso of vista.items; track curso.id) {
+    <app-curso-item [curso]="curso" (favorito)="alternarFavorito($event)"
+        [progresoActual]="vista.progreso[curso.id] ?? 0" [mensaje]="mensajes()[curso.id] ?? ''"
+        (progresoCambiado)="alCambiarProgreso($event.id, $event.valor)"></app-curso-item>
+    }
+
+    <app-pagination [total]="vista.total" [pagina]="vista.pagina" [porPagina]="porPagina"
+        (paginaCambiada)="cambiarPagina($event)" />
+    }
+</div>

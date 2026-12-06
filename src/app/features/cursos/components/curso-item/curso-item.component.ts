@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Curso } from '../../../../core/models/curso';
+import { MapaProgreso } from '../../../../core/models/mapa-progreso';
 
 @Component({
   imports: [],
@@ -6,4 +8,18 @@ import { Component } from '@angular/core';
   styleUrl: './curso-item.component.scss',
   templateUrl: './curso-item.component.html',
 })
-export class CursoItemComponent {}
+export class CursoItemComponent {
+  @Input({ required: true }) curso!: Curso;
+  @Input() progresoActual = 0;
+  @Output() progresoCambiado = new EventEmitter<{ id: number; valor: number }>();
+  @Output() favorito = new EventEmitter<number>();
+  @Input() mensaje = '';
+
+  alPulsarFavorito() {
+    // emit envía el viaje al padre; la tarjeta no sabe qué hará el padre con él
+    this.favorito.emit(this.curso.id);
+  }
+  alPulsarCambiarProgreso(valor: number) {
+    this.progresoCambiado.emit({ id: this.curso.id, valor });
+  }
+}

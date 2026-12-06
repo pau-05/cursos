@@ -1,7 +1,7 @@
 import { inject, Injectable } from "@angular/core";
 import { Curso } from "../models/curso";
 import { MapaProgreso } from "../models/mapa-progreso";
-import { BehaviorSubject, combineLatest, map } from "rxjs";
+import { BehaviorSubject, combineLatest, map, Observable, tap, timer } from "rxjs";
 import { HttpClient } from "@angular/common/http";
 
 @Injectable({ providedIn: 'root' }) // una única instancia compartida por toda la app
@@ -17,6 +17,7 @@ export class CursosService {
     private _filtros = new BehaviorSubject<{ texto: string; categoria: string }>({ texto: '', categoria: '' });
     private _favoritos = new BehaviorSubject<number[]>(this.cargar(this.CLAVE_FAV, [])); // ids, desde localStorage
     private _progreso = new BehaviorSubject<MapaProgreso>(this.cargar(this.CLAVE_PROG, {}));
+    progreso$ = this._progreso.asObservable();
 
     constructor() {
         // Cada vez que _favoritos emita un valor nuevo, se guarda
@@ -28,6 +29,9 @@ export class CursosService {
         this._progreso.subscribe(lista =>
             localStorage.setItem(this.CLAVE_PROG, JSON.stringify(lista))
         )
+
+        //Cargo nada más iniciar
+        this.cargarCursos();
     }
 
     //Trae los cursos desde el JSON
@@ -37,9 +41,15 @@ export class CursosService {
     }
 
     //Fija el progreso (0-100) de un curso
-    setProgreso(id: number, valor: number) {
+    setProgreso(id: number, valor: number): Observable<boolean> {
+        const anterior = this._progreso.value;
         const limitado = Math.min(100, Math.max(0, Math.round(valor)));
-        this._progreso.next({ ...this._progreso.value, [id]: limitado });
+        this._progreso.next({ ...this._progreso.value, [id]: limitado }); //actualizo YA (optimista)
+        //simulo el servidor: tarda 1 segundo y falla el 20 % de las veces
+        return timer(1000).pipe(                                // simula el servidor
+            map(() => Math.random() >= 0.2),                    // true = éxito (80 %)
+            tap(exito => { if (!exito) this._progreso.next(anterior); })  // rollback
+        );
     }
 
     //Función para agregar/quitar cursos de la lista
