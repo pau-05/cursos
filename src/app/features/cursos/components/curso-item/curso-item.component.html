@@ -6,6 +6,10 @@
         <input #slider type="range" min="0" max="100" [value]="progresoActual"
             (change)="alPulsarCambiarProgreso(slider.valueAsNumber)">
         <span>{{ progresoActual }} %</span>
+        <button (click)="alPulsarDetalles()">Ver detalles</button>
+        @if (mostrarComponente) {
+            <app-detalle-curso [curso]="curso" (cerrar)="alPulsarCerrar($event)"></app-detalle-curso>
+        }
 
         @if (mensaje) {
         <div class="alert alert-primary py-1 mt-2 mb-0">
